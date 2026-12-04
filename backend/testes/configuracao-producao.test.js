@@ -34,6 +34,17 @@ test('API de produção aceita modo compatível quando Redis ainda não foi conf
   assert.equal(resultado.status, 0, resultado.stderr || resultado.stdout);
 });
 
+test('API de produção inicia sem e-mail configurado', () => {
+  const env = ambienteProducao();
+  delete env.RESEND_API_KEY;
+  const resultado = spawnSync(process.execPath, ['-e', "const a=require('./src/configuracao/ambiente'); a.validarAmbienteProducao(); console.log('ok');"], {
+    cwd: diretorioBackend,
+    env,
+    encoding: 'utf8'
+  });
+  assert.equal(resultado.status, 0, resultado.stderr || resultado.stdout);
+});
+
 test('worker de produção continua exigindo Redis', () => {
   const resultado = spawnSync(process.execPath, ['src/worker.js'], {
     cwd: diretorioBackend,

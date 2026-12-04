@@ -85,9 +85,6 @@ function validarAmbienteProducao() {
   if (!/^[a-f0-9]{64}$/i.test(ambiente.chaveCriptografiaTokens)) {
     throw Object.assign(new Error('CHAVE_CRIPTOGRAFIA_TOKENS deve conter 64 caracteres hexadecimais'), { code: 'CONFIGURACAO_PRODUCAO_INVALIDA' });
   }
-  if (!ambiente.resend.apiKey && !(ambiente.smtp.host && ambiente.smtp.usuario && ambiente.smtp.senha)) {
-    throw Object.assign(new Error('Configure RESEND_API_KEY ou SMTP para envio de e-mail'), { code: 'CONFIGURACAO_PRODUCAO_INVALIDA' });
-  }
   return ambiente;
 }
 
