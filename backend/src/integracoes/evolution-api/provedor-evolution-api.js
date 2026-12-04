@@ -19,7 +19,10 @@ function extrairIdEnvio(resultado = {}) {
 class ProvedorEvolutionApi {
   constructor() {
     this.simulado = ambiente.modoWhatsapp !== 'evolution' || !ambiente.evolutionUrl || !ambiente.evolutionChave;
-    this.cliente = axios.create({ baseURL: ambiente.evolutionUrl, timeout: 10000, headers: { apikey: ambiente.evolutionChave, 'Content-Type': 'application/json' } });
+    // A instância gratuita do Evolution pode estar acordando quando o backend
+    // inicia; 10s era insuficiente e deixava o webhook sem configuração até o
+    // próximo restart.
+    this.cliente = axios.create({ baseURL: ambiente.evolutionUrl, timeout: 45000, headers: { apikey: ambiente.evolutionChave, 'Content-Type': 'application/json' } });
   }
 
   async enviarTexto(telefone, texto) {
@@ -34,7 +37,7 @@ class ProvedorEvolutionApi {
 
   async configurarWebhook(url) {
     if (this.simulado) return { simulado: true, url };
-    const resposta = await this.cliente.post(`/webhook/set/${ambiente.evolutionInstancia}`, {
+    const configuracao = {
       webhook: {
         enabled: true,
         url,
@@ -43,8 +46,18 @@ class ProvedorEvolutionApi {
         headers: { 'x-webhook-secret': ambiente.evolutionWebhookSegredo },
         events: ['MESSAGES_UPSERT', 'MESSAGES_UPDATE', 'CONNECTION_UPDATE', 'QRCODE_UPDATED']
       }
-    });
-    return resposta.data;
+    };
+    let erroFinal;
+    for (let tentativa = 1; tentativa <= 4; tentativa += 1) {
+      try {
+        const resposta = await this.cliente.post(`/webhook/set/${ambiente.evolutionInstancia}`, configuracao);
+        return resposta.data;
+      } catch (erro) {
+        erroFinal = erro;
+        if (tentativa < 4) await new Promise((resolve) => setTimeout(resolve, tentativa * 5000));
+      }
+    }
+    throw erroFinal;
   }
 
   async buscarMensagensRecentes(limite = 50) {
