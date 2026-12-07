@@ -4,6 +4,11 @@ process.env.USAR_FILAS_MEMORIA = 'true';
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { diagnosticoConsultaEvolution, iniciarConsultaMensagensEvolution } = require('../src/consulta-mensagens-evolution');
+const { normalizarTextoEnviado } = require('../src/integracoes/evolution-api/provedor-evolution-api');
+
+test('mensagens enviadas convertem sequências de escape em quebras de linha reais', () => {
+  assert.equal(normalizarTextoEnviado('Olá\\n\\n• Opção 1\\r\\n• Opção 2'), 'Olá\n\n• Opção 1\n• Opção 2');
+});
 
 test('recupera mensagem recebida e ignora mensagens enviadas pelo próprio bot', async () => {
   const eventos = new Set();
@@ -26,6 +31,7 @@ test('recupera mensagem recebida e ignora mensagens enviadas pelo próprio bot',
   ];
   const repositorio = {
     async registrarEventoWebhook(dados) {
+      assert.equal(dados.provedor, 'evolution');
       if (eventos.has(dados.identificadorEventoExterno)) return { duplicado: true };
       eventos.add(dados.identificadorEventoExterno);
       return { duplicado: false, evento: { id: dados.identificadorEventoExterno } };
@@ -48,6 +54,40 @@ test('recupera mensagem recebida e ignora mensagens enviadas pelo próprio bot',
   assert.equal(entradas[0].texto, 'olá');
   assert.equal(diagnosticoConsultaEvolution.consultadas, 2);
   assert.equal(diagnosticoConsultaEvolution.codigoErro, null);
+});
+
+test('fallback não processa novamente uma mensagem já recebida pelo webhook', async () => {
+  const eventoRecebidoPeloWebhook = {
+    provedor: 'evolution',
+    identificadorEventoExterno: 'mensagem-compartilhada',
+    statusProcessamento: 'concluido',
+    recebidoEm: new Date().toISOString()
+  };
+  const entradas = [];
+  const consulta = iniciarConsultaMensagensEvolution({
+    servicoWhatsapp: {
+      async buscarMensagensRecentes() {
+        return [{
+          key: { id: eventoRecebidoPeloWebhook.identificadorEventoExterno, remoteJid: '5511999999999@s.whatsapp.net', fromMe: false },
+          message: { conversation: 'oi' },
+          messageTimestamp: Math.floor(Date.now() / 1000)
+        }];
+      }
+    },
+    repositorio: {
+      async registrarEventoWebhook(dados) {
+        assert.equal(dados.provedor, eventoRecebidoPeloWebhook.provedor);
+        assert.equal(dados.identificadorEventoExterno, eventoRecebidoPeloWebhook.identificadorEventoExterno);
+        return { duplicado: true, evento: eventoRecebidoPeloWebhook };
+      }
+    },
+    servicoAssistente: { async processarEntrada(entrada) { entradas.push(entrada); } },
+    intervaloMs: 60_000
+  });
+
+  await consulta.pronto;
+  consulta.parar();
+  assert.equal(entradas.length, 0);
 });
 
 test('ignora histórico anterior à janela inicial e mensagens de grupos', async () => {

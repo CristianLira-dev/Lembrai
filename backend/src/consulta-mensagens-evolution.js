@@ -65,7 +65,10 @@ function iniciarConsultaMensagensEvolution({
         if (!texto || !telefone || !identificador) continue;
 
         const registro = await repositorio.registrarEventoWebhook({
-          provedor: 'evolution-polling',
+          // Polling is only a recovery path for the same Evolution events the
+          // webhook receives. Use the same uniqueness namespace so a message
+          // handled by either path cannot trigger a second WhatsApp reply.
+          provedor: 'evolution',
           identificadorEventoExterno: identificador,
           tipoEvento: 'MESSAGES_UPSERT',
           dados: { origem: 'polling', instanceId: mensagem.instanceId, key: mensagem.key }

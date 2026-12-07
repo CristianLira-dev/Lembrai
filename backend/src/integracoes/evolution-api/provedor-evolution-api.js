@@ -16,6 +16,13 @@ function extrairIdEnvio(resultado = {}) {
   return resultado.key?.id || resultado.data?.key?.id || resultado.message?.key?.id || resultado.id || null;
 }
 
+function normalizarTextoEnviado(texto) {
+  return String(texto ?? '')
+    .replace(/\\r\\n/g, '\n')
+    .replace(/\\n/g, '\n')
+    .replace(/\r\n/g, '\n');
+}
+
 class ProvedorEvolutionApi {
   constructor() {
     this.simulado = ambiente.modoWhatsapp !== 'evolution' || !ambiente.evolutionUrl || !ambiente.evolutionChave;
@@ -27,11 +34,12 @@ class ProvedorEvolutionApi {
 
   async enviarTexto(telefone, texto) {
     const destino = normalizarTelefone(telefone);
+    const textoFormatado = normalizarTextoEnviado(texto);
     if (this.simulado) {
-      logger.info({ telefone: destino, texto }, 'WhatsApp simulado');
-      return { simulado: true, telefone: destino, texto };
+      logger.info({ telefone: destino, texto: textoFormatado }, 'WhatsApp simulado');
+      return { simulado: true, telefone: destino, texto: textoFormatado };
     }
-    const resposta = await this.cliente.post(`/message/sendText/${ambiente.evolutionInstancia}`, { number: destino, text: texto, delay: 300 });
+    const resposta = await this.cliente.post(`/message/sendText/${ambiente.evolutionInstancia}`, { number: destino, text: textoFormatado, delay: 300 });
     return resposta.data;
   }
 
@@ -71,4 +79,4 @@ class ProvedorEvolutionApi {
   }
 }
 
-module.exports = { ProvedorEvolutionApi, normalizarTelefone, extrairTextoMensagem, extrairIdEnvio };
+module.exports = { ProvedorEvolutionApi, normalizarTelefone, extrairTextoMensagem, extrairIdEnvio, normalizarTextoEnviado };

@@ -10,6 +10,7 @@ const ALFABETO_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const DURACAO_CODIGO_MS = 10 * 60 * 1000;
 const MAXIMO_TENTATIVAS = 5;
 const MENSAGEM_CODIGO = 'Se houver uma conta vinculada a este e-mail, o código será enviado em alguns instantes.';
+const MENSAGEM_BOAS_VINDAS_WHATSAPP = '🎉 Sua conta Lembraí está pronta!\n\nVocê pode começar dizendo:\n• “Tenho prova de Banco de Dados sexta às 19h”\n• “Quero estudar algoritmos até dia 20”\n• “Quais são minhas pendências?”';
 
 function falha(mensagem, statusCode, codigo) {
   return Object.assign(new Error(mensagem), { statusCode, ...(codigo ? { code: codigo } : {}) });
@@ -254,7 +255,7 @@ function criarServicoAutenticacao(
       const autenticacao = await criarSessaoComSenha(dados.email, dados.senha);
       const perfil = await obterPerfil(autenticacao.user);
       if (servicoWhatsapp && perfil.telefone) {
-        await servicoWhatsapp.enviarResposta(perfil.telefone, '🎉 Sua conta Lembraí está pronta!\\n\\nVocê pode começar dizendo:\\n• “Tenho prova de Banco de Dados sexta às 19h”\\n• “Quero estudar algoritmos até dia 20”\\n• “Quais são minhas pendências?”').catch(() => {});
+        await servicoWhatsapp.enviarResposta(perfil.telefone, MENSAGEM_BOAS_VINDAS_WHATSAPP).catch(() => {});
         await repositorio.atualizarUsuario(perfil.id, { onboardingConcluidoEm: new Date(), consentimentoWhatsAppEm: new Date() });
       }
       return { sessao: autenticacao.session };
@@ -283,7 +284,7 @@ function criarServicoAutenticacao(
     if (finalidade === 'cadastro') {
       const perfil = await obterPerfil(autenticacao.user);
       if (servicoWhatsapp && perfil.telefone) {
-        await servicoWhatsapp.enviarResposta(perfil.telefone, '🎉 Sua conta Lembraí está pronta!\n\nVocê pode começar dizendo:\n• “Tenho prova de Banco de Dados sexta às 19h”\n• “Quero estudar algoritmos até dia 20”\n• “Quais são minhas pendências?”').catch(() => {});
+        await servicoWhatsapp.enviarResposta(perfil.telefone, MENSAGEM_BOAS_VINDAS_WHATSAPP).catch(() => {});
         await repositorio.atualizarUsuario(perfil.id, { onboardingConcluidoEm: new Date(), consentimentoWhatsAppEm: new Date() });
       }
     }
