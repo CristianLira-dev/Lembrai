@@ -3122,6 +3122,30 @@ h3 {
     }
 }
 
+.section-intro h2 .ritmo-titulo-fixo {
+    color: inherit;
+}
+
+.ritmo-rotativo {
+    display: inline-grid;
+    max-width: 100%;
+    vertical-align: top;
+}
+
+.ritmo-opcao {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .3s ease, transform .3s ease, visibility .3s;
+}
+
+.ritmo-opcao.ativo {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .landing-page *,
     .landing-page *::before,

@@ -30,6 +30,37 @@ function LogoPlaceholder({ compact = false }) {
   return <MarcaLembrai variante="landing" compact={compact} />;
 }
 
+const ritmos = ['da sua faculdade.', 'do seu colégio.', 'da sua escola.', 'da sua rotina.'];
+
+function TituloRitmo() {
+  const [indice, setIndice] = useState(0);
+
+  useEffect(() => {
+    const movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let intervalo;
+    const atualizar = () => {
+      window.clearInterval(intervalo);
+      if (!movimentoReduzido.matches) {
+        intervalo = window.setInterval(() => setIndice((atual) => (atual + 1) % ritmos.length), 2000);
+      }
+    };
+    atualizar();
+    movimentoReduzido.addEventListener('change', atualizar);
+    return () => {
+      window.clearInterval(intervalo);
+      movimentoReduzido.removeEventListener('change', atualizar);
+    };
+  }, []);
+
+  return <h2 aria-label="Feito para o ritmo da sua faculdade, do seu colégio, da sua escola e da sua rotina.">
+    <span className="ritmo-titulo-fixo" aria-hidden="true">Feito para o ritmo</span>
+    <br />
+    <span className="ritmo-rotativo" aria-hidden="true">
+      {ritmos.map((ritmo, posicao) => <span key={ritmo} className={`ritmo-opcao${posicao === indice ? ' ativo' : ''}`}>{ritmo}</span>)}
+    </span>
+  </h2>;
+}
+
 function PhoneMockup({ step = 5, compact = false }) {
   const mostrarResposta = step >= 1;
   const mostrarAgenda = step >= 2;
@@ -361,11 +392,7 @@ export function PaginaLanding() {
     <div className="landing-container">
       <Reveal className="section-intro">
         <p className="landing-eyebrow">Tudo no mesmo lugar</p>
-        <h2>
-          Feito para o ritmo
-          <br />
-          <span>da sua faculdade.</span>
-        </h2>
+        <TituloRitmo />
         <p>Ferramentas simples, com contexto acadêmico de verdade — sem transformar sua rotina em outro trabalho.</p>
       </Reveal>
       <div className="features-grid">
