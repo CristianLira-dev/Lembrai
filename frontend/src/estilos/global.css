@@ -1389,10 +1389,11 @@ h3 {
 }
 
 .hero-copy h1 {
-    max-width: 650px;
+    width: calc(100% + 40px);
+    max-width: 690px;
     margin: 0 0 24px;
     color: var(--ds-text);
-    font: 700 clamp(46px, 6.4vw, 70px)/1.02 'Aeonik Pro', 'Inter', sans-serif;
+    font: 700 clamp(36px, calc(6.4vw - 10px), 60px)/1.02 'Aeonik Pro', 'Inter', sans-serif;
     letter-spacing: -.055em;
 }
 
@@ -1408,6 +1409,28 @@ h3 {
     color: var(--ds-muted);
     font-size: 17px;
     line-height: 1.65;
+}
+
+.hero-copy h1 .hero-whatsapp-text {
+    color: #25d366;
+}
+
+.hero-whatsapp-logo {
+    position: absolute;
+    z-index: 3;
+    bottom: 44px;
+    left: 12px;
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    color: #fff;
+    background: #25d366;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 22px;
+    box-shadow: 0 12px 32px rgba(37, 211, 102, .22);
+    pointer-events: none;
+    animation: float 5s ease-in-out infinite;
 }
 
 .hero-actions {
@@ -3138,7 +3161,7 @@ h3 {
         grid-template-columns: 1fr .9fr;
     }
     .hero-copy h1 {
-        font-size: clamp(43px, 5.8vw, 60px);
+        font-size: clamp(33px, calc(5.8vw - 10px), 50px);
     }
     .phone-wrap {
         width: 250px;
@@ -3228,7 +3251,8 @@ h3 {
         gap: 55px;
     }
     .hero-copy h1 {
-        font-size: clamp(46px, 13vw, 60px);
+        width: 100%;
+        font-size: clamp(36px, calc(13vw - 10px), 50px);
     }
     .hero-subtitle {
         font-size: 15px;
@@ -3395,7 +3419,7 @@ h3 {
         font-size: 13px;
     }
     .hero-copy h1 {
-        font-size: 47px;
+        font-size: 37px;
     }
     .hero-trust span {
         display: none;

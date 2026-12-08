@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MarcaLembrai } from '../componentes/MarcaLembrai';
+import { IconeWhatsApp } from '../componentes/IconeWhatsApp';
 
 const icones = {
   spark: <><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z" /><path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z" /></>,
@@ -129,7 +130,7 @@ export function PaginaLanding() {
         <h1>
           Você manda no
           <br />
-          <span>WhatsApp. A Lembraí organiza.</span>
+          <span><span className="hero-whatsapp-text">WhatsApp</span>. A Lembraí organiza.</span>
         </h1>
         <p className="hero-subtitle">
           Transforme uma mensagem rápida em uma tarefa organizada, com prazo, matéria e lembrete para você não perder mais nada.
@@ -152,6 +153,9 @@ export function PaginaLanding() {
       <Reveal className="hero-visual">
         <div className="hero-orbit orbit-one" />
         <div className="hero-orbit orbit-two" />
+        <div className="hero-whatsapp-logo" aria-hidden="true">
+          <IconeWhatsApp tamanho={40} />
+        </div>
         <div className="floating-tag calendar-tag">
           <span className="floating-icon mint">
             <Icon name="calendar" size={14} />
