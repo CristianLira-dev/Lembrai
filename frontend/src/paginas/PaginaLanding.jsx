@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { MarcaLembrai } from '../componentes/MarcaLembrai';
 import { IconeWhatsApp } from '../componentes/IconeWhatsApp';
 import AnimatedContent from '../componentes/AnimatedContent';
+import LaserFlow from '../componentes/LaserFlow';
 
 const icones = {
   spark: <><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z" /><path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z" /></>,
@@ -131,6 +132,7 @@ export function PaginaLanding() {
   const [showcaseStep, setShowcaseStep] = useState(0);
   const [faqAberto, setFaqAberto] = useState(0);
   const showcaseRef = useRef(null);
+  const painelHeroRef = useRef(null);
 
   useEffect(() => {
     const secao = showcaseRef.current;
@@ -187,6 +189,7 @@ export function PaginaLanding() {
         </p>
       </Reveal>
       <Reveal className="hero-visual">
+        <div className="hero-laser" aria-hidden="true"><LaserFlow surfaceRef={painelHeroRef} color="#fd356e" intensity={1.1} fog={0.12} dust={0.5} dpr={1} /></div>
         <div className="hero-orbit orbit-one" />
         <div className="hero-orbit orbit-two" />
         <div className="hero-whatsapp-logo" aria-hidden="true">
@@ -219,7 +222,10 @@ export function PaginaLanding() {
             <small>no prazo</small>
           </span>
         </div>
-        <PhoneMockup />
+        <div className="hero-painel-preview" ref={painelHeroRef} aria-label="Prévia do painel Lembraí">
+          <aside className="preview-sidebar"><LogoPlaceholder compact /><div className="preview-nav active">◫ <span>Hoje</span></div><div className="preview-nav">✓ <span>Tarefas</span></div><div className="preview-nav">▦ <span>Calendário</span></div><div className="preview-nav">✦ <span>Estudos</span></div></aside>
+          <div className="preview-conteudo"><p className="preview-data">QUARTA-FEIRA, 10 DE DEZEMBRO</p><div className="preview-header"><div><h3>Bom dia, estudante.</h3><p>Aqui está o que merece sua atenção hoje.</p></div><span>＋ Adicionar</span></div><div className="preview-destaque"><small>PRÓXIMO PRAZO</small><strong>Trabalho de Programação</strong><p>Programação · sexta-feira, 23:59</p><b>Ver detalhes</b></div><div className="preview-metricas"><div><strong>3</strong><span>Pendentes</span></div><div><strong>1</strong><span>Provas próximas</span></div><div><strong>0</strong><span>Atrasadas</span></div><div><strong>75%</strong><span>Concluído</span></div></div><div className="preview-tarefas"><small>SUA SEQUÊNCIA</small><strong>Próximas tarefas</strong><p>◯　Trabalho de Programação <span>Sexta</span></p><p>◯　Revisar Banco de Dados <span>Segunda</span></p></div></div>
+        </div>
       </Reveal>
     </div>
   </section>
