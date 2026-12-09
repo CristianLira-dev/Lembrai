@@ -1467,7 +1467,7 @@ h3 {
     min-height: 525px;
 }
 
-.hero-laser { position: absolute; inset: -55px -35px; z-index: 3; pointer-events: none; }
+.hero-laser { position: absolute; inset: -90px -90px -70px; z-index: 3; pointer-events: none; -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 50%, #000 35%, transparent 100%); mask-image: radial-gradient(ellipse 70% 75% at 50% 50%, #000 35%, transparent 100%); }
 .hero-painel-preview { position: relative; z-index: 2; display: flex; width: min(100%, 520px); min-height: 365px; overflow: hidden; border: 1px solid #36363b; border-radius: 16px; background: #161619; box-shadow: 0 28px 70px #0009; color: #f6f4f5; }
 .preview-sidebar { flex: 0 0 26%; padding: 20px 12px; background: #1c1c20; border-right: 1px solid #303034; }
 .preview-sidebar .landing-logo { margin-bottom: 30px; font-size: 11px; }

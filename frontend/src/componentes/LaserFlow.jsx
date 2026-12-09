@@ -171,7 +171,7 @@ void main() {
   float falling = 1.0 - smoothstep(sy - 24.0, sy, front);
   float top = mix(0.3, 1.0, smoothstep(0.0, 0.3 * sy, p.y));
   float beamCore = 24.0 * exp(-adx / (2.0 * beamWidth));
-  float beamHalo = 1.3 * exp(-adx / (6.0 * beamWidth)) + 0.3 * exp(-adx / (22.0 * beamWidth));
+  float beamHalo = 1.3 * exp(-adx / (6.0 * beamWidth)) + 0.65 * exp(-adx / (35.0 * beamWidth));
   vec3 haloK = mix(BEAM, sideK, exp(-hp / 80.0));
   col += (BEAM * beamCore + haloK * beamHalo) * top * above * drop;
   float head = exp(-sq((p.y - front) / 24.0)) * falling;

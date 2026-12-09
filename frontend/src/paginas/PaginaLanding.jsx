@@ -189,7 +189,7 @@ export function PaginaLanding() {
         </p>
       </Reveal>
       <Reveal className="hero-visual">
-        <div className="hero-laser" aria-hidden="true"><LaserFlow surfaceRef={painelHeroRef} color="#fd356e" intensity={1.1} fog={0.12} dust={0.5} dpr={1} /></div>
+        <div className="hero-laser" aria-hidden="true"><LaserFlow surfaceRef={painelHeroRef} color="#fd356e" intensity={1.1} beamWidth={2} fog={0.18} dust={0.5} dpr={1} /></div>
         <div className="hero-orbit orbit-one" />
         <div className="hero-orbit orbit-two" />
         <div className="hero-whatsapp-logo" aria-hidden="true">
