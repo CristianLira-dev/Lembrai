@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MarcaLembrai } from '../componentes/MarcaLembrai';
 import { IconeWhatsApp } from '../componentes/IconeWhatsApp';
+import AnimatedContent from '../componentes/AnimatedContent';
 
 const icones = {
   spark: <><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z" /><path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z" /></>,
@@ -95,7 +96,18 @@ function Header() {
 }
 
 function Reveal({ children, className = '' }) {
-  return <div className={`landing-reveal ${className}`}>{children}</div>;
+  const hero = className.split(' ').some((nome) => nome === 'hero-copy' || nome === 'hero-visual');
+  const emSequencia = className.split(' ').some((nome) => nome === 'hero-copy' || nome === 'section-intro');
+  return <AnimatedContent
+    className={className}
+    distance={hero ? 40 : 32}
+    duration={0.8}
+    ease="power3.out"
+    stagger={emSequencia ? 0.08 : 0}
+    threshold={0.1}
+    trigger={hero ? 'mount' : 'scroll'}
+    once
+  >{children}</AnimatedContent>;
 }
 
 const recursos = [
@@ -119,13 +131,6 @@ export function PaginaLanding() {
   const [showcaseStep, setShowcaseStep] = useState(0);
   const [faqAberto, setFaqAberto] = useState(0);
   const showcaseRef = useRef(null);
-
-  useEffect(() => {
-    const elementos = document.querySelectorAll('.landing-reveal');
-    const observer = new IntersectionObserver((entradas) => entradas.forEach((entrada) => { if (entrada.isIntersecting) entrada.target.classList.add('visible'); }), { threshold: 0.12 });
-    elementos.forEach((elemento) => observer.observe(elemento));
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const secao = showcaseRef.current;
