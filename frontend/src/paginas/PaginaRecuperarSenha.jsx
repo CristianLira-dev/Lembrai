@@ -13,7 +13,7 @@ export function PaginaRecuperarSenha() {
 
   async function enviar(evento) {
     evento.preventDefault();
-    setErro('');
+    setErro("");
     setEnviando(true);
     try {
       await solicitarRecuperacao(email);
